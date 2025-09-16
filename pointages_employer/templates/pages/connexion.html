@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<button class="btn btn-ghost bg-indigo-600 btn-circle absolute top-4 left-4 ">
+    <a href="{% url 'index' %}">
+        <i class="fa-solid fa-arrow-left text-white"></i>
+         
+    </a>
+</button>
+
+
+<center class="min-h-screen flex items-center justify-center  ">
+        <section class="bg-white flex items-center justify-center ">
+        <div class="mx-auto w-[500px] px-4 py-16   sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+            <div class="max-w-prose text-left">
+            <h1 class="text-4xl font-bold text-gray-900 sm:text-5xl">
+                Connexion
+            </h1>
+            <p class="mt-4 text-base text-pretty text-gray-700 sm:text-lg/relaxed">
+                Connectez-vous pour accéder à votre compte
+            </p>
+            
+            <!-- Messages d'erreur -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 p-4 rounded-md {% if message.tags == 'error' %}bg-red-50 text-red-800{% else %}bg-green-50 text-green-800{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <form class="mt-4 space-y-6" method="POST">
+                {% csrf_token %}
+                <div>
+                <label for="email" class="sr-only">Email Entreprise</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-5 py-4 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    placeholder=" Email Entreprise"
+                />
+                </div>
+                <div>
+                <label for="password" class="sr-only">Mot de passe</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    class="w-full rounded-md border border-gray-300 px-5 py-4 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    placeholder="Mot de passe"
+                />
+
+                
+                </div>
+                 
+
+                <div>
+                <button
+                    type="submit"
+                    class="w-full flex justify-center rounded-md border border-transparent bg-indigo-600 px-5 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                >
+                    Connexion 
+                </button>
+                </div>
+            </form>
+
+            <p class="text-center py-5">Vous n'avez les info de connexion ? <a href="{% url 'contact' %}">contactez nous</a></p>
+            </div>
+        </div>
+    </section>  
+</center>  
+
+
+
+{% endblock %}
